@@ -21,7 +21,7 @@
 
 ## Method
 
-LUMOS pairs a 2D convolutional encoder with an explicit physical forward model and a learnt heteroscedastic Poisson-Gaussian noise model ($\sigma^2_{\nu,\tau} = a \hat{y}_{\nu,\tau} + b$). The decoder predicts per-spectrum Raman peak amplitudes, fluorophore abundances and decay rates over shared bases: 300 analytical Voigt profiles (Faddeeva function, Weideman 1994) for Raman lines and 16 smooth Gaussian-mixture emission spectra decaying exponentially over each finite exposure window for fluorescence.
+LUMOS pairs a 2D convolutional encoder with an explicit physical forward model and a learnt heteroscedastic Poisson-Gaussian noise model. The decoder predicts per-spectrum Raman peak amplitudes, fluorophore abundances and decay rates over shared bases: 300 analytical Voigt profiles (Faddeeva function, Weideman 1994) for Raman lines and 16 smooth Gaussian-mixture emission spectra decaying exponentially over each finite exposure window for fluorescence.
 
 <p align="center">
   <img src="assets/architecture.jpg" alt="LUMOS VAE architecture with learnt Poisson-Gaussian noise model" width="100%">
@@ -107,7 +107,7 @@ uv run python scripts/make_datasets.py glasgow --raw path/to/Cells
 
 ### Human Cells (Glasgow) preprocessing
 
-Raw recordings (`glasgow_raw_cells.zip`, 431 spots across 4 cell types) include pre-shutter dark frames and post-shutter frames. `scripts/make_datasets.py glasgow` crops to 400 to 1800 cm^-1, detects the laser-on window and subtracts the dark offset, trims leading frames above a starting-intensity ceiling so extreme initial-fluorescence outliers do not dominate the dataset scale, removes cosmic rays and non-monotonic spots (266 spots kept), and builds the reference Raman spectrum from the bleached tail (last 16 frames, IarPLS baseline removal and Savitzky-Golay smoothing). Full thresholds and parameters are in `src/bleachlib/glasgow.py` and `scripts/make_datasets.py`; the raw recordings are released on Zenodo for alternative selections.
+Raw recordings (`glasgow_raw_cells.zip`, 431 spots across 4 cell types) include pre-shutter dark frames and post-shutter frames. `scripts/make_datasets.py glasgow` crops to 400 to 1800 cm<sup>-1</sup>, detects the laser-on window and subtracts the dark offset, trims leading frames above a starting-intensity ceiling so extreme initial-fluorescence outliers do not dominate the dataset scale, removes cosmic rays and non-monotonic spots (266 spots kept), and builds the reference Raman spectrum from the bleached tail (last 16 frames, IarPLS baseline removal and Savitzky-Golay smoothing). Full thresholds and parameters are in `src/bleachlib/glasgow.py` and `scripts/make_datasets.py`; the raw recordings are released on Zenodo for alternative selections.
 
 ## Training
 
@@ -155,11 +155,11 @@ vae = load_model("checkpoints/glasgow_16_trimmed_smoothed_s8_...")
 out = decompose(vae, series, n_frames=16)  # out["raman"] in counts/s, out["decay"] in s^-1, out["amplitude"]
 ```
 
-**Protocol (`src/lumos/evaluation.py`):** predictions are scored in counts/s over 400 to 1800 cm^-1 on the `test` split using the first 16 frames. Spectral metrics (PSNR, SI-PSNR, Pearson, SAM, Wasserstein) are averaged per spectrum; peak detection metrics (AUPRC, Max F1, position error in cm^-1, height error in counts/s) are pooled over spectra using per-dataset reference prominences (Glasgow 5.0, Cancer 0.1, Pharma 0.02, Wheat 0.02), 10 cm^-1 minimum separation, 5 cm^-1 match radius, and top-k capped at the mean reference peak count. Classical baselines (`SavGol+iModPoly`, `SavGol+IarPLS`) operate on one simulated long exposure over the same 16 frames with the Savitzky-Golay window and polynomial order tuned by PSNR on 50 test spectra (seed 88).
+**Protocol (`src/lumos/evaluation.py`):** predictions are scored in counts/s over 400 to 1800 cm<sup>-1</sup> on the `test` split using the first 16 frames. Spectral metrics (PSNR, SI-PSNR, Pearson, SAM, Wasserstein) are averaged per spectrum; peak detection metrics (AUPRC, Max F1, position error in cm<sup>-1</sup>, height error in counts/s) are pooled over spectra using per-dataset reference prominences (Glasgow 5.0, Cancer 0.1, Pharma 0.02, Wheat 0.02), 10 cm<sup>-1</sup> minimum separation, 5 cm<sup>-1</sup> match radius, and top-k capped at the mean reference peak count. Classical baselines (`SavGol+iModPoly`, `SavGol+IarPLS`) operate on one simulated long exposure over the same 16 frames with the Savitzky-Golay window and polynomial order tuned by PSNR on 50 test spectra (seed 88).
 
 ### Paper main-table reference (LUMOS, 16 frames)
 
-| Dataset | PSNR | SI-PSNR | Pearson | SAM | AUPRC | Max F1 | P. err (cm^-1) | H. err (counts/s) |
+| Dataset | PSNR | SI-PSNR | Pearson | SAM | AUPRC | Max F1 | P. err (cm<sup>-1</sup>) | H. err (counts/s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Human Cells (Glasgow) | 19.55 | 23.60 | 0.94 | 15.85 | 0.38 | 0.53 | 2.42 | 24.74 |
 | Pharma | 32.82 | 33.84 | 0.97 | 10.98 | 0.68 | 0.76 | 1.21 | 0.03 |
