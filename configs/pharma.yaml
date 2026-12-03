@@ -1,0 +1,2 @@
+# The paper's pharma model: every setting is the default in lumos/train.py.
+data: data/pharma_16_noisy.zarr

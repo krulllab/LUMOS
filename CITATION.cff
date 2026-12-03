@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+title: "LUMOS: Unsupervised Physics Informed Decomposition of Incomplete Time-Resolved Spectroscopy"
+message: "If you use this software or the Human Cells dataset, please cite the NeurIPS 2026 paper below."
+type: software
+authors:
+  - family-names: Muir
+    given-names: Tom
+    affiliation: "School of Computer Science, University of Birmingham"
+  - family-names: Liu
+    given-names: Qifeng
+    affiliation: "School of Computer Science, University of Birmingham"
+  - family-names: Kazemzadeh
+    given-names: Mohammadrahim
+    affiliation: "School of Engineering, University of Glasgow"
+    email: mohammadrahim.kazemzadeh@glasgow.ac.uk
+  - family-names: Mills
+    given-names: William
+    affiliation: "School of Engineering, University of Glasgow"
+  - family-names: Leonardis
+    given-names: "Aleš"
+    affiliation: "School of Computer Science, University of Birmingham"
+  - family-names: Yin
+    given-names: Huabing
+    affiliation: "School of Engineering, University of Glasgow"
+  - family-names: Krull
+    given-names: Alexander
+    affiliation: "School of Computer Science, University of Birmingham"
+    email: a.f.f.krull@bham.ac.uk
+repository-code: "https://github.com/krulllab/LUMOS"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Unsupervised Physics Informed Decomposition of Incomplete Time-Resolved Spectroscopy"
+  authors:
+    - family-names: Muir
+      given-names: Tom
+      affiliation: "School of Computer Science, University of Birmingham"
+    - family-names: Liu
+      given-names: Qifeng
+      affiliation: "School of Computer Science, University of Birmingham"
+    - family-names: Kazemzadeh
+      given-names: Mohammadrahim
+      affiliation: "School of Engineering, University of Glasgow"
+    - family-names: Mills
+      given-names: William
+      affiliation: "School of Engineering, University of Glasgow"
+    - family-names: Leonardis
+      given-names: "Aleš"
+      affiliation: "School of Computer Science, University of Birmingham"
+    - family-names: Yin
+      given-names: Huabing
+      affiliation: "School of Engineering, University of Glasgow"
+    - family-names: Krull
+      given-names: Alexander
+      affiliation: "School of Computer Science, University of Birmingham"
+  collection-title: "Advances in Neural Information Processing Systems (NeurIPS)"
+  year: 2026
+  url: "https://neurips.cc/virtual/2026/loc/atlanta/poster/154646"

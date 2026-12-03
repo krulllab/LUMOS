@@ -1,0 +1,2 @@
+# The paper's wheat model: every setting is the default in lumos/train.py.
+data: data/wheat_16_subset_noisy.zarr

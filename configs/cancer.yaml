@@ -1,0 +1,2 @@
+# The paper's cancer model: every setting is the default in lumos/train.py.
+data: data/cancer_nh2_16_noisy.zarr

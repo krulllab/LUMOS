@@ -1,0 +1,2 @@
+# The paper's glasgow model: every setting is the default in lumos/train.py.
+data: data/glasgow_16_trimmed_smoothed.zarr
