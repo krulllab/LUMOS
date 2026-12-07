@@ -83,7 +83,7 @@ unzip wheat_16_subset_noisy.zarr.zip       -d data/wheat_16_subset_noisy.zarr
 | Dataset | Store file | Series (train / val / test) | Wavenumbers | Frames | Type |
 |---|---|---:|---:|---:|---|
 | Human Cells (Glasgow) | `glasgow_16_trimmed_smoothed.zarr` | 266 (186 / 26 / 54) | 593 | 100 to 273 | Measured (4 cell types) |
-| Cancer Cell Metabolites | `cancer_nh2_16_noisy.zarr` | 632 (442 / 63 / 127) | 1401 | 101 | Synthetic (12 classes) |
+| Cancer Cell Metabolites | `cancer_nh2_16_noisy.zarr` | 632 (442 / 63 / 127) | 701 | 101 | Synthetic (12 classes) |
 | Pharmaceutical Ingredients | `pharma_16_noisy.zarr` | 3510 (2457 / 351 / 702) | 1401 | 101 | Synthetic (32 classes) |
 | Mutant Wheat | `wheat_16_subset_noisy.zarr` | 10000 (7000 / 1000 / 2000) | 1401 | 101 | Synthetic (4 classes) |
 
